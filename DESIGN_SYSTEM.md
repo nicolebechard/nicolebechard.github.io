@@ -162,7 +162,7 @@ It should still read as the same site as the homepage. The shell does that work,
 
 Each project appears on the hub as a card. A card links to that project's page. Projects without a page yet can show a status such as "Writeup coming."
 
-**Open question: FrigoTime.** FrigoTime has a live beta page at `/frigotime/` with its own branding, written for beta testers (sign-up form, not hiring managers). It is currently deliberately unlinked from the portfolio and hidden from search engines. Options for the hub card: (a) link to the beta page as-is, (b) show the card with no link, (c) build a separate portfolio-facing FrigoTime page later. Undecided. Until decided, do not link to `/frigotime/` from the hub.
+**FrigoTime:** the hub card links to the existing public beta page at `/frigotime/`. That page keeps its own branding and is not redesigned for the portfolio.
 
 ---
 
@@ -176,7 +176,7 @@ Each side project page is designed on its own terms, to focus on whatever matter
 <a href="../side_projects.html" class="back-link">&#8592; Side Projects</a>
 ```
 
-**Exception:** the FrigoTime pages (`/frigotime/`, `/frigotime/help/`, `/frigotime/privacy/`) are tester-facing and have no back-link. Do not change, move, or rename anything in `frigotime/`; its URLs are in use by testers, the app, and email.
+**Exception:** the FrigoTime pages (`/frigotime/`, `/frigotime/help/`, `/frigotime/privacy/`) keep their own design and have no back-link. Do not change, move, or rename anything in `frigotime/`; its URLs are in use by testers, the app, and email.
 
 **Recommended, not required:** somewhere on the page, say what the project is and link to anything live (demo, GitHub). A visitor arriving from the hub should understand what they are looking at within a few seconds.
 
@@ -206,7 +206,7 @@ Each side project page is designed on its own terms, to focus on whatever matter
 2. Switch the nav to the 4-item version on every page that has a nav: `index.html`, `contact.html`, `404.html`, `blackbaud_casestudy.html`, `microsoft_casestudy.html`, `wrike_casestudy.html`, `gooddata_casestudy.html`, and the hub itself.
 3. Check the nav at 640px width.
 4. Add `side_projects.html` to `sitemap.xml` and confirm it is indexable.
-5. Decide the FrigoTime question before linking to it.
+5. Link the FrigoTime card to `frigotime/` and the Job Search card to `jobsearch/`.
 
 ---
 

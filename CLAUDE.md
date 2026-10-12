@@ -51,7 +51,7 @@ A side project hosted on this site but **separate from the portfolio**: its own 
 
 **Do not move or rename anything in `frigotime/`.** The URLs are in testers' inboxes and chats, the privacy URL is linked from the Tally form, the help URL and its anchors are linked from the app menu, and `frigotime/logo-wide.png` is loaded by URL in the FrigoTime Gmail signature.
 
-**Link-only by design:** all FrigoTime pages have `<meta name="robots" content="noindex, nofollow">`, are not in `sitemap.xml`, and are not linked from portfolio pages. Keep it that way unless Nicole decides otherwise.
+**Linking:** all FrigoTime pages have `<meta name="robots" content="noindex, nofollow">` and are not in `sitemap.xml`. Nicole decided (October 2026) that the Side Projects hub (`side_projects.html`) links to `frigotime/`; no other portfolio pages link to it. The beta page design stays as-is.
 
 **External connections:**
 - All "Sign up" buttons (marked `data-signup`) → Tally form `https://tally.so/r/kdqD8r`. The form has its own cover image, thank-you page, and a link to the privacy notice.

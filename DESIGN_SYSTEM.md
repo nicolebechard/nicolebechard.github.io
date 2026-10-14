@@ -258,7 +258,7 @@ Rows are not links. Keep the description to one or two sentences about what was 
 3. Pick a family class for each chip (`gen`, `ret`, `agt`, `ml`, `mm`, `lrn`, or `gap`).
 4. If the paradigm is new to the page, add its chip to the paradigm map in the cover and update the counter.
 5. Put images in `side-projects/` at about 1200px wide.
-6. When the project's own page ships, turn the upcoming `<div>` into an `<a href="<project>/index.html">`, and follow the **New side project page** checklist below.
+6. When the project's own page ships, turn the upcoming `<div>` into an `<a href="<project>/">`, and follow the **New side project page** checklist below.
 
 **A small build:** copy one row in the Small builds list, then update title, description, chip and status, and update the paradigm map if the paradigm is new.
 
@@ -298,7 +298,7 @@ Each side project page is designed on its own terms, to focus on whatever matter
 1. Create `<project>/index.html` and put its images in the same folder.
 2. Design the page freely.
 3. Add the back-link to `../side_projects.html`.
-4. Update that project's card on the hub to link to `<project>/index.html`. Link to the file, not the folder, so the link also works when the site is opened directly from disk.
+4. Update that project's card on the hub to link to `<project>/` (the folder, so there is one clean URL per page, the same as the live site). Test it through `python3 -m http.server`, because opening `side_projects.html` straight from disk shows a folder listing instead of the page.
 5. Add the page to `sitemap.xml` (unless it should stay unlisted).
 6. QA: back-link works, relative paths resolve, mobile layout holds, no em dashes.
 
@@ -308,7 +308,7 @@ Each side project page is designed on its own terms, to focus on whatever matter
 2. Switch the nav to the 4-item version on every page that has a nav: `index.html`, `contact.html`, `404.html`, `blackbaud_casestudy.html`, `microsoft_casestudy.html`, `wrike_casestudy.html`, `gooddata_casestudy.html`, and the hub itself.
 3. Check the nav at 640px width.
 4. Add `side_projects.html` to `sitemap.xml` and confirm it is indexable.
-5. Link the FrigoTime card to `frigotime/index.html` and the Job Search card to `jobsearch/index.html`.
+5. Link the FrigoTime card to `frigotime/` and the Job Search card to `jobsearch/`.
 
 ---
 

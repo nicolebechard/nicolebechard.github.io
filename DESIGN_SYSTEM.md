@@ -72,6 +72,8 @@ The hub may load one extra display font for its content area. DM Sans stays the 
 
 The nav's active-link underline uses `--accent`, so it picks up each page's color. That is the one place the shell flexes.
 
+**Optional: `--accent-text`.** If a page's accent is below 4.5:1 on cream or white, define a darker shade of the same hue as `--accent-text` and use it only for small text on light backgrounds (section labels, the active nav link). Keep `--accent` for fills, borders and text on dark surfaces. In use on the GoodData (`#9a6234`) and Microsoft (`#0072c9`) case studies. Check any new accent against 4.5:1 on `#faf9f7` before using it for small text.
+
 ### Nav
 
 **Current (live today):** About / Portfolio / Contact.
@@ -166,6 +168,103 @@ It should still read as the same site as the homepage. The shell does that work,
 Each project appears on the hub as a card. A card links to that project's page. Projects without a page yet can show a status such as "Writeup coming."
 
 **FrigoTime:** the hub card links to the existing public beta page at `/frigotime/`. That page keeps its own branding and is not redesigned for the portfolio.
+
+### Hub tokens and fonts
+
+```css
+:root{
+  --accent:#2a6b7c;          /* brand teal: links, badges, hover border, nav active */
+  --muted:#6f6b7e;           /* secondary text, "next", dashed badges (4.9:1 on cream) */
+  --dash:#b9b4ac;            /* dashed borders on upcoming cards */
+  --dot-grid:#d6d2cb;        /* cover and media dot-grid background */
+  --shadow:0 8px 40px rgba(26,26,46,0.08);      /* card hover, paradigm map */
+  --shadow-img:0 8px 40px rgba(26,26,46,0.12);  /* screenshots inside cards */
+}
+```
+
+The hub loads one extra font, **IBM Plex Mono** (400, 500), added to the shared font link:
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+```
+
+Use it for the small "instrument" layer only: the cover eyebrow, entry numbers, chips, the paradigm map, and status text. Headings stay Playfair Display and body copy stays DM Sans.
+
+### Paradigm families
+
+Every project and small build is tagged with the AI paradigm it demonstrates. Each family has a tint background, a text color, and a dot in the text color. The families come from Nicole's AI Capability Inventory.
+
+| Class | Family | Background | Text and dot | Contrast |
+|---|---|---|---|---|
+| `.gen` | Generative | `#f2e8f5` | `#7a3e8c` | 6.1:1 |
+| `.ret` | Retrieval | `#f6eed9` | `#7f5a0e` | 5.4:1 |
+| `.agt` | Agentic | `#dcecef` | `#1f5f6e` | 5.9:1 |
+| `.ml` | Classical ML / NLP | `#e2e8f5` | `#34508f` | 6.4:1 |
+| `.mm` | Multimodal | `#f7e4dc` | `#9a3f24` | 5.5:1 |
+| `.lrn` | Learning | `#e7efdb` | `#4a6527` | 5.6:1 |
+| `.gap` | Not an AI paradigm, or not yet | transparent, 1px dashed `#c9c4bc` | `#6f6b7e` | 4.9:1 |
+
+Every chip shows its label in text, so color is never the only signal. Chip anatomy: IBM Plex Mono 0.72rem, 3px radius, 7px dot, `white-space:nowrap`.
+
+### Paradigm map
+
+The map sits in the cover and lists the paradigms the page demonstrates, grouped by family.
+
+- It is derived from the chips on the page: every paradigm used by a card or a small build appears in it. Add a chip to the map whenever a new paradigm appears below.
+- Families with nothing yet show the word "next" in muted text.
+- The counter reads "N paradigms, M families" (M counts only families with at least one chip). Update it with the chips.
+- Keep the layout fixed: family name with its color square, then the chips. No source or project column.
+- Only the filled version is built. Showing the full map with gaps is an open decision.
+
+### Cards (Lab log)
+
+A project card has this anatomy, top to bottom:
+
+```
+┌────────────────────────────┐
+│ media (220px, cropped)     │  image or screenshot, optional corner tag
+├────────────────────────────┤
+│ ENTRY 01        [badge]    │  IBM Plex Mono number, status badge
+│ Title                      │  Playfair Display h3
+│ One-liner                  │  DM Sans 300
+│ [chip] [chip]              │  paradigm chips
+│ CTA →                      │  uppercase link text
+└────────────────────────────┘
+```
+
+- **Linked card:** a single `<a class="card" href="...">`, so the whole card is the link.
+  - Hover: teal border, 2px lift, `--shadow`.
+  - Focus: `a:focus-visible` shows a solid 2px `--accent` outline with 3px offset. The hub and the homepage's Current Experiments card are the only places with a focus style today.
+- **Upcoming card:** a `<div class="card upcoming">`, not a link. Dashed border, transparent fill, dashed badge, muted title and "Writeup coming" in place of the CTA.
+- **Badge variants:** `.badge` (outline, e.g. "Open source soon"), `.badge.solid` (live, e.g. "Live beta"), `.badge.dashed` (in progress).
+- **Grid:** `repeat(auto-fill, minmax(min(320px,100%), 1fr))`. It works with 3 cards or 6, and the `min()` stops cards from forcing horizontal scroll under 344px.
+- **Images:** alt text on every image describes what it shows. Hub images live in `side-projects/`, resized to about 1200px wide. FrigoTime uses its own `frigotime/app-screenshot.png` in place.
+
+### Small builds
+
+Short experiments that don't need a page. Each is one row in a bordered list, using `repeat(auto-fit, minmax(220px,1fr))`, so it stacks on phones:
+
+```
+Title (Playfair 1.05rem)  |  One-line description (DM Sans 300)  |  [chip]   status (mono)
+```
+
+Rows are not links. Keep the description to one or two sentences about what was built.
+
+### How to add a project
+
+**A lab log card:**
+1. Copy an existing `<a class="card">` (project with a page) or `<div class="card upcoming">` (no page yet) in `side_projects.html`.
+2. Update entry number, badge, title, one-liner, image, alt text and CTA.
+3. Pick a family class for each chip (`gen`, `ret`, `agt`, `ml`, `mm`, `lrn`, or `gap`).
+4. If the paradigm is new to the page, add its chip to the paradigm map in the cover and update the counter.
+5. Put images in `side-projects/` at about 1200px wide.
+6. When the project's own page ships, turn the upcoming `<div>` into an `<a href="<project>/">`, and follow the **New side project page** checklist below.
+
+**A small build:** copy one row in the Small builds list, then update title, description, chip and status, and update the paradigm map if the paradigm is new.
+
+Both lists have an HTML comment above them in `side_projects.html` with the same steps.
+
+The homepage (`index.html`) has a "Current Experiments" card that links to the hub. Its copy is general, so it does not need to change when a project is added.
 
 ---
 

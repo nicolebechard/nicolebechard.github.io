@@ -33,7 +33,7 @@ Each page is a self-contained HTML file with all CSS embedded in `<style>` tags.
 
 **Pending across all pages:** fix navigation, final QA, contact page.
 
-**Deferred, do after the hub phases:** horizontal scroll on phones in `wrike_casestudy.html` (390px and below). Predates the nav changes. Details in `_handoff/side-projects-hub/HANDOFF.md`, Phase 5. After the push, re-scrape link previews with LinkedIn's Post Inspector (updated `og-image.png`).
+**Deferred, do after the hub phases:** (1) horizontal scroll on phones in `wrike_casestudy.html` (390px and below), predates the nav changes; (2) finish the Job Search page: add images, move the draft `jobsearch_casestudy.html` (untracked) to `jobsearch/index.html`, add the back-link and sitemap entry. Details in `_handoff/side-projects-hub/HANDOFF.md`, Phase 5. After the push, re-scrape link previews with LinkedIn's Post Inspector (updated `og-image.png`).
 
 **Design system conventions:**
 - CSS custom properties defined in `:root` for colors (`--ink`, `--slate`, `--cream`, plus a per-page `--accent` color)

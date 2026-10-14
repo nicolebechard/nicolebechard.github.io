@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://nicolebechard.com/jobsearch/">
+<meta name="description" content="How I built an agentic LLM pipeline to evaluate job postings in minutes instead of hours: model selection as a cost decision, criteria as versioned config, and a golden set to test it like a product.">
+<meta property="og:title" content="Job Search Automation | Nicole Bechard">
+<meta property="og:description" content="Building an agentic LLM pipeline to evaluate job postings in minutes instead of hours. Architecture, engineering decisions, and how I tested it like a product.">
+<meta property="og:image" content="https://nicolebechard.com/og-image.png">
+<meta property="og:url" content="https://nicolebechard.com/jobsearch/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Job Search Automation | Nicole Bechard">
+<meta name="twitter:description" content="Building an agentic LLM pipeline to evaluate job postings in minutes instead of hours.">
+<meta name="twitter:image" content="https://nicolebechard.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Search Automation | Nicole Bechard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1a2e;--slate:#4a4a6a;--mist:#f4f3f0;--cream:#faf9f7;--accent:#4f46e5;--accent-light:#c7d2fe;--accent-mid:#818cf8;--rule:#e0ddd8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.75;}
+nav{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid var(--rule);padding:1.2rem 4rem;display:flex;justify-content:space-between;align-items:center;}
+nav .name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ink);}
+nav .links{display:flex;gap:2.5rem;font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--slate);}
+nav .links a{text-decoration:none;color:inherit;}
+nav .links a.active{color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:2px;}
+
+.back-link{padding:1.5rem 4rem 0;font-size:0.8rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--slate);display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s;}.back-link:hover{color:var(--ink);}
+
+.hero-band{background:var(--ink);color:white;padding:5rem 4rem 4rem;position:relative;overflow:hidden;margin-top:1.5rem;}
+.hero-band::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,0.25) 0%,transparent 70%);}
+.hero-band::after{content:'';position:absolute;bottom:-60px;left:20%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(129,140,248,0.1) 0%,transparent 70%);}
+.hero-entry{display:flex;align-items:center;gap:0.9rem;margin-bottom:1.1rem;position:relative;z-index:1;}
+.hero-entry .entry{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent-mid);}
+.hero-entry .badge{font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.6rem;border:1px solid var(--accent-light);color:var(--accent-light);border-radius:3px;}
+.chips{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:1.1rem;position:relative;z-index:1;}
+.chip{display:inline-flex;align-items:center;gap:0.4rem;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;line-height:1.4;padding:0.25rem 0.6rem;border-radius:3px;white-space:nowrap;}
+.chip .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.gen{background:#f2e8f5;color:#7a3e8c;}.gen .dot{background:#7a3e8c;}
+.ret{background:#f6eed9;color:#7f5a0e;}.ret .dot{background:#7f5a0e;}
+.agt{background:#dcecef;color:#1f5f6e;}.agt .dot{background:#1f5f6e;}
+.role-label{position:relative;z-index:1;font-size:0.75rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-mid);margin-bottom:1rem;}
+.hero-band h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:600;line-height:1.2;max-width:720px;margin-bottom:1.5rem;}
+.hero-band h1 em{font-style:italic;color:var(--accent-light);}
+.meta-row{display:flex;gap:2rem;flex-wrap:wrap;font-size:0.82rem;font-weight:300;color:rgba(255,255,255,0.5);}
+.hero-outcome{margin-top:0.9rem;font-size:0.8rem;font-weight:300;color:rgba(255,255,255,0.65);letter-spacing:0.02em;max-width:720px;}
+.hero-outcome-label{font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-light);margin-right:0.5rem;}
+.page-content{max-width:780px;margin:0 auto;padding:4rem 2rem 6rem;}
+.section-block{margin-bottom:3.5rem;}
+.section-label{font-size:0.72rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;}
+h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:600;margin-bottom:1.1rem;color:var(--ink);line-height:1.3;}
+p{color:var(--slate);font-weight:300;margin-bottom:1rem;}
+p:last-child{margin-bottom:0;}
+strong{color:var(--ink);font-weight:500;}
+code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:0.85em;background:var(--mist);padding:0.1rem 0.35rem;border-radius:4px;color:var(--ink);}
+hr.divider{border:none;border-top:1px solid var(--rule);margin:3rem 0;}
+.pull-quote{border-left:3px solid var(--accent);padding:1rem 1.5rem;margin:2rem 0;background:var(--mist);border-radius:0 4px 4px 0;}
+.pull-quote p{font-family:'Playfair Display',serif;font-size:1.05rem;font-style:italic;color:var(--ink);margin:0;line-height:1.5;}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0;}
+.ba-panel{border-radius:6px;padding:1.5rem;}
+.ba-panel.before{background:#fff5f5;border:1px solid #fecaca;}
+.ba-panel.after{background:#eef0fe;border:1px solid var(--accent-light);}
+.ba-label{font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.6rem;}
+.ba-panel.before .ba-label{color:#c0392b;}
+.ba-panel.after .ba-label{color:var(--accent);}
+.ba-panel h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;margin-bottom:0.5rem;color:var(--ink);}
+.ba-panel p{font-size:0.85rem;margin-bottom:0;}
+.pipeline{margin:2rem 0;}
+.pipeline-stage{position:relative;padding:1.1rem 1.25rem 1.1rem 3.6rem;background:var(--mist);border:1px solid var(--rule);border-radius:6px;margin-bottom:0.7rem;}
+.pipeline-stage .num{position:absolute;left:1rem;top:1.1rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--accent);color:white;font-size:0.8rem;font-weight:500;display:flex;align-items:center;justify-content:center;}
+.pipeline-stage h3{font-family:'Playfair Display',serif;font-size:1.02rem;font-weight:600;margin-bottom:0.2rem;color:var(--ink);}
+.pipeline-stage p{font-size:0.85rem;margin-bottom:0;}
+.pipeline-stage .tool{display:inline-block;margin-top:0.5rem;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);font-weight:500;}
+.pipeline-stage .branch{display:inline-block;margin-top:0.5rem;margin-left:0.8rem;font-size:0.7rem;letter-spacing:0.04em;text-transform:uppercase;color:#c0392b;font-weight:500;}
+.pipeline-end{padding:1rem 1.25rem;background:var(--ink);color:white;border-radius:6px;font-size:0.88rem;display:flex;align-items:center;gap:0.6rem;}
+.pipeline-end strong{color:var(--accent-light);font-weight:500;}
+.results-strip{background:var(--ink);border-radius:8px;padding:2.5rem;margin:2.5rem 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+.result-item .number{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent-light);line-height:1;margin-bottom:0.4rem;}
+.result-item .label{font-size:0.82rem;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.4;}
+.footnote{font-size:0.8rem;color:var(--slate);font-style:italic;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--rule);}
+.stack-line{font-size:0.82rem;color:var(--slate);font-weight:300;margin-top:1.5rem;}
+.stack-line strong{color:var(--ink);font-weight:500;}
+
+.report-figure{margin:2rem 0;}
+.report-figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 40px rgba(26,26,46,0.08);}
+.report-figure figcaption{font-size:0.8rem;color:var(--slate);margin-top:0.7rem;}
+.repo-cta{display:inline-block;margin-top:1rem;padding:0.6rem 1.4rem;border:1px solid var(--accent);border-radius:6px;color:var(--accent);font-size:0.8rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;transition:background 0.2s,color 0.2s;}
+.repo-cta:hover{background:var(--accent);color:white;}
+
+@media (max-width: 640px){
+  nav{padding:1rem 1.5rem;flex-wrap:wrap;row-gap:0.6rem;}
+  nav .links{width:100%;justify-content:space-between;gap:0.75rem;font-size:0.72rem;}
+  .back-link{padding:1.2rem 1.5rem 0;}
+  .hero-band{padding:3rem 1.5rem 2.5rem;}
+  .page-content{padding:2.5rem 1.5rem 4rem;}
+  .results-strip{grid-template-columns:1fr;gap:1rem;padding:1.5rem;}
+  .before-after{grid-template-columns:1fr;}
+}
+footer{border-top:1px solid var(--rule);padding:1.8rem 4rem;display:flex;justify-content:space-between;align-items:center;font-size:0.77rem;color:var(--slate);font-weight:300;}
+footer .footer-links{display:flex;gap:2rem;}
+footer a{color:var(--slate);text-decoration:none;transition:color 0.2s;}
+footer a:hover{color:var(--ink);}
+@media (max-width: 640px){
+  footer{flex-direction:column;gap:1rem;text-align:center;padding:1.5rem;}
+  footer .footer-links{gap:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html#about" class="name" style="text-decoration:none;">Nicole Bechard</a>
+  <div class="links"><a href="../index.html#about" style="text-decoration:none;color:inherit;">About</a><a href="../index.html#work" style="text-decoration:none;color:inherit;">Portfolio</a><a href="../side_projects.html" style="text-decoration:none;color:inherit;" class="active">Side Projects</a><a href="../contact.html" style="text-decoration:none;color:inherit;">Contact</a></div>
+</nav>
+
+<a href="../side_projects.html" class="back-link" style="text-decoration:none;">&#8592; Side Projects</a>
+
+<div class="hero-band">
+  <div class="hero-entry"><span class="entry">ENTRY 01</span><span class="badge">Open source soon</span></div>
+  <div class="role-label">Agentic LLM Pipeline &middot; 2026 &middot; Prague, CZ</div>
+  <h1>Building an agentic pipeline to <em>evaluate jobs in minutes, not hours</em></h1>
+  <div class="meta-row">
+    <span>Solo build</span>
+    <span>&middot;</span>
+    <span>Python, Claude API, Perplexity Sonar</span>
+    <span>&middot;</span>
+    <span>Built during my 2026 AI sabbatical</span>
+  </div>
+  <div class="chips"><span class="chip agt"><span class="dot"></span>Tool use</span><span class="chip gen"><span class="dot"></span>Structured extraction</span><span class="chip ret"><span class="dot"></span>Grounded generation</span></div>
+  <div class="hero-outcome"><span class="hero-outcome-label">Capability</span>A cost-ordered assessment funnel: expensive reasoning only runs on postings that survive cheap checks, each stage matched to the smallest model that can do the job, criteria tuned in config instead of code, and every change regression-tested against a golden set. ~$0.08 and 30 seconds per run.</div>
+</div>
+
+
+<div class="page-content">
+
+  <!-- PROBLEM -->
+  <div class="section-block">
+    <div class="section-label">The Problem</div>
+    <h2>Two hours a day deciding which jobs were worth applying to</h2>
+    <p>As a product manager in an active job search, I was losing up to two hours a day evaluating roles. The slow part was never reading the posting. It was the judgment around each one: is the location actually compatible or is that buried three paragraphs down, how would a recruiter read my non-obvious background against this specific role, and how much work would the application really take before I committed to it.</p>
+    <p>The two decisions that cost the most time were the ones I cared about most. Assessing recruiter-perceived fit meant digging through old resume versions to decide what to actually change. Estimating application effort meant guessing at custom questions and cover-letter work with no fast way to plan before committing. I wanted a single command that took a posting and returned a clear go or no-go plus an honest effort estimate, in the time it takes to read a few paragraphs.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ARCHITECTURE -->
+  <div class="section-block">
+    <div class="section-label">The Architecture</div>
+    <h2>A sequential funnel that fails fast</h2>
+    <p>I designed the system as a funnel rather than running every check at once. Each stage can stop the pipeline before the next one runs, so a role that fails a hard rule, the wrong location or not a product role, never spends tokens on the expensive reasoning stages downstream. Ordering the stages this way is a deliberate cost decision, not just a logical one.</p>
+
+    <figure class="report-figure">
+      <a href="funnel-diagram.png" target="_blank" rel="noopener"><img src="funnel-diagram.png" width="1000" height="600" alt="Funnel diagram of the five pipeline stages. Extract the job posting with Jina AI Reader. Check hard disqualifiers with Claude Sonnet; a miss is logged and the run stops. Check soft disqualifiers and role fit with Claude Sonnet; a soft fail is flagged for my call. Estimate effort with Claude Haiku. Research the company with Perplexity Sonar. Darker boxes mean higher model cost."></a>
+      <figcaption>Red exits log the role and stop the run, or flag it for my call. Tap the diagram to open it full size.</figcaption>
+    </figure>
+
+    <div class="pipeline">
+      <div class="pipeline-stage">
+        <div class="num">1</div>
+        <h3>Extract</h3>
+        <p>Pull clean posting text from a URL, with a paste fallback for boards that block automated fetches.</p>
+        <span class="tool">Jina AI Reader</span>
+      </div>
+      <div class="pipeline-stage">
+        <div class="num">2</div>
+        <h3>Hard disqualifier check</h3>
+        <p>Run the posting against location, role-type, and language rules. A clear miss stops here and is logged.</p>
+        <span class="tool">Claude Sonnet</span>
+        <span class="branch">Fail &rarr; log &amp; stop</span>
+      </div>
+      <div class="pipeline-stage">
+        <div class="num">3</div>
+        <h3>Fit assessment + soft check</h3>
+        <p>Map my resume against the role with recruiter-lens framing, and flag judgment-call gaps in one pass.</p>
+        <span class="tool">Claude Sonnet</span>
+        <span class="branch">Soft fail &rarr; flag for my call</span>
+      </div>
+      <div class="pipeline-stage">
+        <div class="num">4</div>
+        <h3>Effort estimate</h3>
+        <p>Score the application as low, medium, or high effort with a time estimate, using a fixed rubric.</p>
+        <span class="tool">Claude Haiku</span>
+      </div>
+      <div class="pipeline-stage">
+        <div class="num">5</div>
+        <h3>Company research</h3>
+        <p>Pull a web-grounded company summary with citations for any role that clears the fit check.</p>
+        <span class="tool">Perplexity Sonar</span>
+      </div>
+      <div class="pipeline-end">
+        <span>&rarr;</span><span>Timestamped <strong>HTML report</strong> opens in the browser, with a go/no-go header, collapsible detail per stage, and clickable sources.</span>
+      </div>
+    </div>
+
+    <figure class="report-figure">
+      <img src="jobsearch-assessment.png" width="1200" height="641" alt="A pipeline assessment report: verdict Judgment Call, effort High, with pass and soft-fail checks">
+      <figcaption>Real output from one assessment. The company name is blurred.</figcaption>
+    </figure>
+
+    <p>The criteria live in plain-text config files, not in the code. I can tighten a disqualifier rule and rerun without touching Python, and every change is versioned in Git for free. Every failed role also appends one row to a market-intelligence log, capturing the company and reason, because postings expire but companies do not. When my constraints change, for example if I relocate, I can filter that log for companies that would now be in scope.</p>
+    <p>The payoff runs in both directions. When a role clears the funnel, I arrive at the recruiter conversation already knowing where my background needs translation and where it maps cleanly, which makes those first calls better for both of us.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- DECISIONS -->
+  <div class="section-block">
+    <div class="section-label">Engineering Decisions</div>
+    <h2>Where the real work was</h2>
+    <p>The pipeline itself was fast to build. The decisions that mattered were about cost, reliability, and how to make the thing tunable without rewriting code each time.</p>
+
+    <p><strong>Model selection as a cost decision.</strong> Not every stage needs the same horsepower. The hard disqualifier check has to reason about ambiguous location language, "globally distributed team," "European time zone preferred," so it runs on a stronger model. Pulling a company name out of a posting or scoring against a fixed rubric is mechanical, so those run on a cheaper, faster one.</p>
+
+    <div class="before-after">
+      <div class="ba-panel before">
+        <div class="ba-label">Naive approach</div>
+        <h3>One strong model everywhere</h3>
+        <p>Simpler to write, but pays premium per-token rates for mechanical tasks like name extraction and rubric scoring that a smaller model handles just as well.</p>
+      </div>
+      <div class="ba-panel after">
+        <div class="ba-label">What I did</div>
+        <h3>Match the model to the task</h3>
+        <p>Reserve the stronger model for genuine reasoning, route mechanical steps to a cheaper one. Same output quality, meaningfully lower cost per run across a high-volume workflow.</p>
+      </div>
+    </div>
+
+    <p><strong>Graceful degradation over hard failures.</strong> A personal tool that crashes is a tool you stop using. Company research is optional: if the Perplexity key is missing or the call fails, the run notes the gap and continues instead of dying. URL extraction falls back to paste. A lightweight content check catches bad fetches, login walls, privacy pages, full-page dumps, before they waste a real API call.</p>
+
+    <p><strong>Prompts and criteria as config, not code.</strong> Every prompt and every rule lives in its own versioned file. This turned out to be the decision that mattered most, for a reason I did not fully appreciate until I started tuning.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- TESTING -->
+  <div class="section-block">
+    <div class="section-label">Evaluation</div>
+    <h2>I tested it like a product, not a script</h2>
+    <p>Before writing any pipeline code, I built a golden set of eight real job postings I had already evaluated by hand, each labeled with the outcome I expected: hard fail, soft fail, or pass, at different effort tiers, plus one deliberately awkward edge case. That set became a regression suite. Every time I changed a prompt, I reran the whole set and checked nothing regressed.</p>
+    <p>Because LLM outputs are probabilistic, I also ran the same postings several times to confirm the signal was stable. Variation in wording is fine. Variation in the go/no-go result or the effort tier is not. And I weighted the testing toward false positives on purpose: a strong role wrongly flagged as disqualified is a real opportunity lost, which is worse than a missed disqualifier I would have caught by eye anyway.</p>
+
+    <div class="pull-quote">
+      <p>The real iteration work was in the prompts, not the code. One soft-disqualifier rule kept firing on companies in a flagged industry even when the posting did not actually require that background. I fixed it by tightening the trigger language, a config change, not a code change. That was the moment the config-driven design paid for itself.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- OUTCOME -->
+  <div class="section-block">
+    <div class="section-label">The Outcome</div>
+    <h2>Did it work?</h2>
+    <p>The validation run came back clean: 8 of 8 golden-set postings landed on the expected outcome, stable across reruns. In day-to-day use, a full run takes about 30 seconds, and reviewing the report takes me under five minutes.</p>
+    <p>Before the pipeline, my daily review meant scanning job alerts, then opening each posting and reading it end to end to decide whether I was qualified. Now I scan the alerts, run the postings I&rsquo;m unsure about through the pipeline, and decide from the one-page report whether a role goes on my apply list. Counting the runs and reading the reports, that review went from up to two hours a day to roughly ten minutes, by my own estimate from daily use. That time didn&rsquo;t disappear, it moved. I spend it on the applications themselves, the part of the search that actually needed me. The measurement still in progress is estimated versus actual application effort, which I&rsquo;m logging as I dogfood the tool through my own search.</p>
+
+    <div class="results-strip">
+      <div class="result-item">
+        <div class="number">8/8</div>
+        <div class="label">Golden-set postings landing on the expected outcome, stable across reruns</div>
+      </div>
+      <div class="result-item">
+        <div class="number">~30 s</div>
+        <div class="label">Per full run, with the report reviewed in under five minutes</div>
+      </div>
+      <div class="result-item">
+        <div class="number">~$0.08</div>
+        <div class="label">Per full run across Claude and Perplexity, with model choice tuned per stage to control cost</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- LEARNINGS -->
+  <div class="section-block">
+    <div class="section-label">What I Learned</div>
+    <h2>What building it actually taught me</h2>
+    <p>The biggest surprise was where the time went. I expected the engineering to be the hard part. Instead the build was quick and the tuning was slow, and almost all of the tuning was prompt design validated against the golden set. The effort estimator over-flagged resume work until I told it to default to "none" unless the posting demanded otherwise. These were judgment calls encoded in language, not logic in code, which is a different muscle than I expected to use.</p>
+    <p>It is honest about its limits. Paste mode loses some application-effort signals that are only visible in the live page, so the estimate can read one tier high. A few job boards still need the paste fallback. The next step is the most useful one: dogfooding it through my own search to log estimated versus actual application effort, then tuning the rubric against real data.</p>
+
+    <p class="stack-line"><strong>Built with:</strong> Python, Anthropic Claude API (Sonnet and Haiku), Perplexity Sonar API, Jina AI Reader. Config-driven criteria, versioned in Git.</p>
+    <p class="footnote">Part of my <a href="../side_projects.html" style="color:inherit;">side projects</a>: a set of builds from my 2026 sabbatical, each exploring a different AI paradigm hands-on. A walkthrough of the code is available on request.</p>
+    <!-- SLOT: once the repo is sanitized, replace "available on request" above with the repo link, e.g.: -->
+    <!-- <a class="repo-cta" href="https://github.com/YOUR_REPO">View the code on GitHub</a> -->
+  </div>
+
+</div>
+
+<footer>
+  <div>Nicole Bechard &nbsp;|&nbsp; Product Manager</div>
+  <div class="footer-links">
+    <a href="../index.html#work">Portfolio</a>
+    <a href="../contact.html">Contact</a>
+  </div>
+</footer>
+</body>
+</html>

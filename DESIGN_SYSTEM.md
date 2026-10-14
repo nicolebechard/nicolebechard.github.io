@@ -102,10 +102,13 @@ nav .name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ink)
 nav .links{display:flex;gap:2.5rem;font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--slate);}
 nav .links a{text-decoration:none;color:inherit;}
 nav .links a.active{color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:2px;}
-@media (max-width:640px){nav{padding:1rem 1.5rem;}nav .links{gap:1.2rem;}}
+@media (max-width:640px){
+  nav{padding:1rem 1.5rem;flex-wrap:wrap;row-gap:0.6rem;}
+  nav .links{width:100%;justify-content:space-between;gap:0.75rem;font-size:0.72rem;}
+}
 ```
 
-> Four links plus the wordmark is tight at phone width. Check the 640px breakpoint when the Side Projects link is added.
+> Four links plus the wordmark needs about 424px, so under 640px the wordmark sits on its own row and the links fill a second row. The nav is about 97px tall on phones (70px on desktop), and wraps further below about 340px. Re-check this when the planned Writing link is added.
 
 ### Footer
 

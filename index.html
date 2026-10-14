@@ -327,6 +327,8 @@ nav {
   gap: 2rem;
   position: relative;
   overflow: hidden;
+  text-decoration: none;
+  color: inherit;
 }
 .ai-card::before {
   content: '';
@@ -349,8 +351,9 @@ nav {
   color: rgba(255,255,255,0.5);
   max-width: 480px; line-height: 1.6;
 }
-.coming-soon {
+.ai-cta {
   position: relative; z-index: 1;
+  transition: border-color 0.2s, background 0.2s;
   font-size: 0.72rem; font-weight: 500;
   letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--teal);
@@ -359,6 +362,8 @@ nav {
   padding: 0.4rem 1.1rem;
   white-space: nowrap;
 }
+.ai-card:hover .ai-cta { border-color: var(--teal); background: rgba(13,148,136,0.12); }
+.ai-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 
 /* ABOUT */
 .about-section {
@@ -446,6 +451,10 @@ footer a:hover { color: var(--ink); }
   .ai-card { grid-template-columns: 1fr; }
   footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
 }
+@media (max-width:640px){
+  nav{flex-wrap:wrap;row-gap:0.6rem;}
+  nav .nav-links{width:100%;justify-content:space-between;gap:0.75rem;font-size:0.72rem;}
+}
 </style>
 </head>
 <body>
@@ -455,7 +464,7 @@ footer a:hover { color: var(--ink); }
   <div class="nav-links">
     <a href="#about">About</a>
     <a href="#work" class="active">Portfolio</a>
-    
+    <a href="side_projects.html">Side Projects</a>
     <a href="contact.html">Contact</a>
   </div>
 </nav>
@@ -582,14 +591,14 @@ footer a:hover { color: var(--ink); }
     </div>
   </div>
 
-  <div class="ai-card">
+  <a class="ai-card" href="side_projects.html">
     <div class="ai-card-inner">
-      <div class="ai-label">Currently Building</div>
-      <h3>AI Product Prototypes</h3>
-      <p>Using my time between roles to learn AI-assisted building. Exploring what it means to be a PM who can prototype, not just specify. Projects and write-ups coming soon.</p>
+      <div class="ai-label">Current Experiments</div>
+      <h3>Learning AI by building real things</h3>
+      <p>Using my time between roles to learn new AI paradigms and the climate tech sector. Check out what I&rsquo;ve built and what I&rsquo;m currently working on.</p>
     </div>
-    <div class="coming-soon">Coming soon</div>
-  </div>
+    <div class="ai-cta">See the lab log &rarr;</div>
+  </a>
 
 </section>
 

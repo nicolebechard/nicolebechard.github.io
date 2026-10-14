@@ -40,7 +40,8 @@ p{color:var(--slate);font-weight:300;margin-bottom:1rem;}
 p:last-child{margin-bottom:0;}
 strong{color:var(--ink);font-weight:500;}
 hr.divider{border:none;border-top:1px solid var(--rule);margin:3rem 0;}
-.comp-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.85rem;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;}
+.comp-table{width:100%;border-collapse:collapse;margin:0;font-size:0.85rem;}
 .comp-table th{background:var(--ink);color:white;padding:0.7rem 1rem;text-align:left;font-weight:500;font-size:0.78rem;letter-spacing:0.05em;}
 .comp-table td{padding:0.65rem 1rem;border-bottom:1px solid var(--rule);color:var(--slate);font-weight:300;}
 .comp-table tr:nth-child(even) td{background:var(--mist);}
@@ -83,8 +84,11 @@ hr.divider{border:none;border-top:1px solid var(--rule);margin:3rem 0;}
   .page-content { padding: 2.5rem 1.5rem 4rem; }
   .results-strip { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
   .principles-grid { grid-template-columns: repeat(2, 1fr); }
+  .quotes-grid { grid-template-columns: 1fr; }
   .comp-table { font-size: 0.75rem; }
   .comp-table th, .comp-table td { padding: 0.5rem 0.6rem; }
+  .comp-table .badge { padding: 0.1rem 0.4rem; font-size: 0.68rem; }
+  .comp-table th { font-size: 0.7rem; letter-spacing: 0.02em; }
 }
 
 /* FOOTER */
@@ -147,6 +151,7 @@ footer a:hover { color: var(--ink); }
   <h2>A competitive gap and a fragmented portfolio</h2>
   <p>Wrike had a reporting and analytics portfolio that had grown faster than it had been designed. By the time I joined, it spanned legacy static visualizations, tabular reports with limited filtering, and a powerful but complex advanced analytics suite. The solutions did not work well together, and executive escalations from top customers were pulling the roadmap away from typical users.</p>
   <p>There was also a competitive problem. Wrike&rsquo;s SMB and mid-market customers, the largest segment to retain and expand, had no access to visual dashboards while every major competitor offered them. For prospects evaluating work management tools, sub-par reporting was a disqualifying factor. With a new company strategy forming to expand even further down-market, a modern, simple reporting tool became critically important.</p>
+  <div class="table-scroll" role="region" aria-label="Competitor comparison table" tabindex="0">
   <table class="comp-table">
     <thead><tr><th>Platform</th><th>Dashboards</th><th>Visualization</th><th> Custom Widgets</th><th> Use Cases</th></tr></thead>
     <tbody>
@@ -157,6 +162,7 @@ footer a:hover { color: var(--ink); }
       <tr><td>ClickUp</td><td><span class="badge strong">Yes</span></td><td><span class="badge strong">Yes</span></td><td><span class="badge strong">Yes</span></td><td><span class="badge gap">Some</span></td></tr>
     </tbody>
   </table>
+  </div>
   <div class="img-caption">
     <div class="caption-title">Competitive Analysis</div>
     <p>We analyzed established and rising collaborative work platforms using publicly available information and hands-on product exploration.</p>

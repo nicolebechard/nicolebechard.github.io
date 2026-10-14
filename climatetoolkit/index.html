@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A coached research toolkit, built as a Claude Agent Skill, that helps career changers build deep, citable knowledge in the climate tech subdomain they care about. In the lab: it runs end to end and is still being built.">
+<link rel="canonical" href="https://nicolebechard.com/climatetoolkit/">
+<meta property="og:title" content="Climate Tech Analysis Toolkit | Nicole Bechard">
+<meta property="og:description" content="A coached research toolkit that helps career changers build deep, citable knowledge in the climate tech subdomain they care about. Currently in the lab.">
+<meta property="og:image" content="https://nicolebechard.com/og-image.png">
+<meta property="og:url" content="https://nicolebechard.com/climatetoolkit/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Climate Tech Analysis Toolkit | Nicole Bechard">
+<meta name="twitter:description" content="A coached research toolkit that helps career changers build deep, citable knowledge in the climate tech subdomain they care about. Currently in the lab.">
+<meta name="twitter:image" content="https://nicolebechard.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<title>Climate Tech Analysis Toolkit | Nicole Bechard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #1B2A1F;
+    --sage: #3D6B4F;
+    --sage-light: #E9F0EB;
+    --sage-mid: #C4D7CA;
+    --warm: #F7F5F0;
+    --warm-deep: #EDE8DF;
+    --accent: #2563EB;
+    --accent-light: #EFF6FF;
+    --slate: #5A6B62;
+    --muted: #5C6B64;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== BACK-LINK ===== */
+  .back-bar {
+    background: var(--warm);
+    border-bottom: 1px solid var(--warm-deep);
+    padding: 14px 40px;
+  }
+
+  .back-link {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+    text-decoration: none;
+  }
+
+  .back-link:hover { color: var(--ink); }
+
+  /* ===== STATUS ===== */
+  .status {
+    padding: 56px 40px;
+    border-bottom: 1px solid var(--warm-deep);
+  }
+
+  .status-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+
+  .status-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .status-item {
+    padding: 16px 18px;
+    background: var(--sage-light);
+    border-radius: 8px;
+    border-left: 3px solid var(--sage);
+  }
+
+  .status-item.todo { border-left-color: var(--accent); background: var(--accent-light); }
+  .status-item.planned { border-left: 3px dashed var(--muted); background: var(--warm); }
+
+  .status-item .who-trait-label { margin-bottom: 4px; }
+
+  /* ===== GAP FIGURE ===== */
+  .steps-col { min-width: 0; }
+
+  .gap-figure { margin-top: 40px; }
+
+  .gap-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--warm-deep);
+  }
+
+  .gap-figure figcaption {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--slate);
+    margin-top: 10px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 72px 40px 64px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage-mid);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.15;
+    max-width: 620px;
+    margin: 0 auto 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    color: var(--sage-mid);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: #B0BFB5;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ===== PROBLEM ===== */
+  .problem {
+    background: var(--warm);
+    padding: 56px 40px;
+  }
+
+  .problem-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .problem-label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    padding-top: 4px;
+  }
+
+  .problem-text {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--slate);
+  }
+
+  .problem-text strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ===== WHO ===== */
+  .who {
+    padding: 56px 40px;
+    border-bottom: 1px solid var(--warm-deep);
+  }
+
+  .who-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+
+  .who-profile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .who-trait {
+    padding: 16px 18px;
+    background: var(--sage-light);
+    border-radius: 8px;
+  }
+
+  .who-trait-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .who-trait-value {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ===== WHAT IT IS ===== */
+  .what {
+    background: var(--warm);
+    padding: 56px 40px;
+  }
+
+  .what-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+
+  .halves {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .half-card {
+    padding: 24px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--sage-mid);
+  }
+
+  .half-card.coach { border-top: 3px solid var(--sage); }
+  .half-card.writer { border-top: 3px solid var(--accent); }
+
+  .half-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .half-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+
+  .half-card .half-role {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .half-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .connector {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 12px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .connector span {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--warm-deep);
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* ===== EXPERIENCE ===== */
+  .experience {
+    padding: 56px 40px;
+    border-bottom: 1px solid var(--warm-deep);
+  }
+
+  .experience-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding-bottom: 28px;
+    position: relative;
+  }
+
+  .step:last-child { padding-bottom: 0; }
+
+  .step-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sage);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .step-line {
+    width: 1.5px;
+    flex-grow: 1;
+    background: var(--sage-mid);
+    margin-top: 6px;
+  }
+
+  .step:last-child .step-line { display: none; }
+
+  .step-content h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .step-content p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--slate);
+  }
+
+  .step-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-top: 6px;
+  }
+
+  .tag-coach { background: var(--sage-light); color: var(--sage); }
+  .tag-writer { background: var(--accent-light); color: var(--accent); }
+  .tag-system { background: var(--warm-deep); color: var(--muted); }
+
+  /* ===== OUTCOMES ===== */
+  .outcomes {
+    background: var(--ink);
+    color: #fff;
+    padding: 56px 40px;
+  }
+
+  .outcomes-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+
+  .outcomes .section-label {
+    color: var(--sage-mid);
+  }
+
+  .outcome-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .outcome-card {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    padding: 20px 22px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .outcome-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--sage-mid);
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .outcome-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .outcome-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #B0BFB5;
+  }
+
+  .outcome-signal {
+    font-size: 11px;
+    color: var(--sage-mid);
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    padding: 32px 40px;
+    text-align: center;
+    border-top: 1px solid var(--warm-deep);
+  }
+
+  .footer p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .footer a {
+    color: var(--sage);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 700px) {
+    .problem-inner, .who-inner, .what-inner,
+    .experience-inner, .outcomes-inner {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .who-profile, .halves {
+      grid-template-columns: 1fr;
+    }
+    .hero h1 { font-size: 30px; }
+    .hero, .problem, .who, .what, .experience, .outcomes, .status {
+      padding: 40px 24px;
+    }
+    .back-bar { padding: 14px 24px; }
+    .status-inner { grid-template-columns: 1fr; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="back-bar"><a href="../side_projects.html" class="back-link">&#8592; Side Projects</a></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">Claude Agent Skill &middot; In the lab</div>
+    <h1>Go from <em>interested in climate</em> to <em>credible in your subdomain</em></h1>
+    <p class="hero-sub">A coached research toolkit that helps transitioning professionals build deep, citable knowledge in the climate tech subdomains they care about.</p>
+  </section>
+
+  <!-- STATUS -->
+  <section class="status">
+    <div class="status-inner">
+      <div class="problem-label">Where this<br>stands</div>
+      <div class="status-list">
+        <div class="status-item">
+          <div class="who-trait-label">Works today</div>
+          <div class="who-trait-value">The skill runs end to end: I build a knowledge base with the coach, then generate an analysis brief from it.</div>
+        </div>
+        <div class="status-item todo">
+          <div class="who-trait-label">Still to build</div>
+          <div class="who-trait-value">More features, and the starter knowledge bases that will make the open-source version useful out of the box.</div>
+        </div>
+        <div class="status-item planned">
+          <div class="who-trait-label">Planned</div>
+          <div class="who-trait-value">Open-source release as a Claude Code skill, with a CC BY 4.0 starter knowledge base.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="problem-inner">
+      <div class="problem-label">The gap</div>
+      <div class="problem-text">
+        You've decided to move into climate tech. You've read the overview guides and joined the Slack communities. But when someone asks <strong>"what specifically are you focused on?"</strong> you don't have a sharp answer yet. The domain is enormous, the information is fragmented across dozens of institutional sources, and the step between general interest and credible depth is poorly served. Existing resources cover the transition. <strong>Nothing covers the research.</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section class="who">
+    <div class="who-inner">
+      <div class="problem-label">Built for</div>
+      <div class="who-profile">
+        <div class="who-trait">
+          <div class="who-trait-label">Background</div>
+          <div class="who-trait-value">PM, engineering, or tech ops, 5-15 years experience</div>
+        </div>
+        <div class="who-trait">
+          <div class="who-trait-label">Motivation</div>
+          <div class="who-trait-value">Long-term climate impact, not just the next title</div>
+        </div>
+        <div class="who-trait">
+          <div class="who-trait-label">Current state</div>
+          <div class="who-trait-value">Interested but not yet specialized; overwhelmed by scope</div>
+        </div>
+        <div class="who-trait">
+          <div class="who-trait-label">What they need</div>
+          <div class="who-trait-value">Depth that transfers into conversations, writing, and interviews</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IT IS -->
+  <section class="what">
+    <div class="what-inner">
+      <div class="problem-label">How it works</div>
+      <div>
+        <div class="halves">
+          <div class="half-card coach">
+            <div class="half-icon">🌱</div>
+            <h3>KB Coach</h3>
+            <div class="half-role">The front door</div>
+            <p>A guided, multi-session process that walks you through building a curated knowledge base about your chosen subdomain. Each session captures sources, organizes claims by analytical dimension, and maps what you know against what you don't. First-session value is landscape understanding, not a finished product.</p>
+          </div>
+          <div class="half-card writer">
+            <div class="half-icon">📄</div>
+            <h3>Report Writer</h3>
+            <div class="half-role">The payoff</div>
+            <p>Generates structured analysis briefs from your KB in three formats: market research, technology assessment, or company deep-dive. Each brief includes ACH-grounded root cause analysis, your own scaffolded position, conversation prep, and a full source disclosure. You see exactly what's behind every claim.</p>
+          </div>
+        </div>
+        <div class="connector"><span>One KB. Multiple subdomains. Multiple report types. Sources captured once, cited everywhere.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience">
+    <div class="experience-inner">
+      <div class="problem-label">What a session<br>looks like</div>
+      <div class="steps-col">
+      <div class="steps">
+        <div class="step">
+          <div class="step-marker"><div class="step-dot"></div><div class="step-line"></div></div>
+          <div class="step-content">
+            <h4>Preflight check</h4>
+            <p>The skill runs a diagnostic (think <code>flutter doctor</code>) that checks your KB's integrity, flags anything that needs attention, and tells you exactly where you stand.</p>
+            <span class="step-tag tag-system">AUTOMATIC</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker"><div class="step-dot"></div><div class="step-line"></div></div>
+          <div class="step-content">
+            <h4>Build your knowledge base</h4>
+            <p>The coach walks you through your subdomain's landscape: anchor institutions, regional policy, capital flows, practitioners, and critics. Each source is captured with full metadata. You curate; the skill organizes.</p>
+            <span class="step-tag tag-coach">COACH</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker"><div class="step-dot"></div><div class="step-line"></div></div>
+          <div class="step-content">
+            <h4>See what you know and what you don't</h4>
+            <p>A coverage map shows which analytical slots are filled, which are thin, and which are empty. Gaps aren't failures; they're your research agenda, and the skill names the specific analytical purpose each one blocks.</p>
+            <span class="step-tag tag-system">AUTOMATIC</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker"><div class="step-dot"></div><div class="step-line"></div></div>
+          <div class="step-content">
+            <h4>Generate an analysis brief</h4>
+            <p>Choose a report type. The writer builds an internal evidence grid, runs it through the search gate (you decide if web research is needed), and assembles a structured brief with your sources disclosed and your position scaffolded, not invented.</p>
+            <span class="step-tag tag-writer">WRITER</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker"><div class="step-dot"></div><div class="step-line"></div></div>
+          <div class="step-content">
+            <h4>Everything versioned, nothing lost</h4>
+            <p>Every session is auto-committed to git. Come back next week with new sources, re-run a report, and diff the briefs. Your KB compounds over time.</p>
+            <span class="step-tag tag-system">AUTOMATIC</span>
+          </div>
+        </div>
+      </div>
+      <figure class="gap-figure">
+        <img src="brief-gaps.png" width="1364" height="930" alt="Two parts of a sample brief produced during testing. A coverage bar reads 4 of 5 slots filled, with anchor institutions, regional, capital and practitioners filled and the critics slot empty. Below it, a Can't Answer Yet block lists three questions the knowledge base could not settle, each with the decision it blocks.">
+        <figcaption>Two parts of a sample brief from my testing: the coverage bar shows the empty Critics slot, and "Can't Answer Yet" lists what the knowledge base could not settle and what each gap blocks.</figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTCOMES -->
+  <section class="outcomes">
+    <div class="outcomes-inner">
+      <div class="problem-label section-label">What it&rsquo;s designed<br>to give you</div>
+      <div class="outcome-cards">
+        <div class="outcome-card">
+          <div class="outcome-number">1</div>
+          <div>
+            <h3>Citable landscape coverage</h3>
+            <p>A brief grounded in institutional sources you can name in a conversation, cite in a blog post, or reference in an interview. Every claim traces to a real source; the brief tells you when it can't answer something.</p>
+            <div class="outcome-signal">Signal: you use the brief's claims in real professional conversations and published writing.</div>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-number">2</div>
+          <div>
+            <h3>Questions that spark interest</h3>
+            <p>The brief surfaces what your KB can't answer yet and generates questions that lead somewhere. The best outcome isn't a finished analysis; it's the follow-up research you're now motivated to do.</p>
+            <div class="outcome-signal">Signal: you act on a question the brief raised, and you extend your KB with questions of your own.</div>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-number">3</div>
+          <div>
+            <h3>Publishable thought piece</h3>
+            <p>A completed draft that demonstrates your depth in the subdomain. Not a summary of other people's work, but your own position, built on evidence, with the reasoning visible. Proof of work for your portfolio.</p>
+            <div class="outcome-signal">Signal: you have a draft you'd put your name on, whether or not you publish it.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <section class="footer">
+    <p>Climate Tech Analysis Toolkit &middot; A Claude Agent Skill &middot; Planned: open source with a CC BY 4.0 starter knowledge base &middot; Built to run on Claude Code</p>
+    <p style="margin-top:8px;"><a href="../side_projects.html">&#8592; Side Projects</a></p>
+  </section>
+
+</body>
+</html>

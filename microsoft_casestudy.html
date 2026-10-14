@@ -17,14 +17,14 @@
 <title>Nicole Bechard - Microsoft</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1a1a2e;--slate:#4a4a6a;--mist:#f4f3f0;--cream:#faf9f7;--accent:#0078D4;--accent-light:#cce4f7;--accent-mid:#50a8e8;--rule:#e0ddd8;}
+:root{--ink:#1a1a2e;--slate:#4a4a6a;--mist:#f4f3f0;--cream:#faf9f7;--accent:#0078D4;--accent-text:#0072c9;--accent-light:#cce4f7;--accent-mid:#50a8e8;--rule:#e0ddd8;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.75;}
 nav{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid var(--rule);padding:1.2rem 4rem;display:flex;justify-content:space-between;align-items:center;}
 nav .name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ink);}
 nav .links{display:flex;gap:2.5rem;font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--slate);}
 nav .links a{text-decoration:none;color:inherit;}
-nav .links a.active{color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:2px;}
+nav .links a.active{color:var(--accent-text);border-bottom:1px solid var(--accent);padding-bottom:2px;}
 .back-link{padding:1.5rem 4rem 0;font-size:0.8rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--slate);display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s;}.back-link:hover{color:var(--ink);}
 .hero-band{background:var(--ink);color:white;padding:5rem 4rem 4rem;position:relative;overflow:hidden;margin-top:1.5rem;}
 .hero-band::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,120,212,0.2) 0%,transparent 70%);}
@@ -35,7 +35,7 @@ nav .links a.active{color:var(--accent);border-bottom:1px solid var(--accent);pa
 .meta-row{display:flex;gap:2rem;flex-wrap:wrap;font-size:0.82rem;font-weight:300;color:rgba(255,255,255,0.5);}
 .page-content{max-width:780px;margin:0 auto;padding:4rem 2rem 6rem;}
 .section-block{margin-bottom:3.5rem;}
-.section-label{font-size:0.72rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;}
+.section-label{font-size:0.72rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-text);margin-bottom:0.5rem;}
 h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:600;margin-bottom:1.1rem;color:var(--ink);line-height:1.3;}
 p{color:var(--slate);font-weight:300;margin-bottom:1rem;}
 p:last-child{margin-bottom:0;}
@@ -66,7 +66,7 @@ hr.divider{border:none;border-top:1px solid var(--rule);margin:3rem 0;}
 .ba-panel.after{background:#f0f9ff;border:1px solid var(--accent-light);}
 .ba-label{font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.6rem;}
 .ba-panel.before .ba-label{color:#c0392b;}
-.ba-panel.after .ba-label{color:var(--accent);}
+.ba-panel.after .ba-label{color:var(--accent-text);}
 .ba-panel h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;margin-bottom:0.5rem;color:var(--ink);}
 .ba-panel p{font-size:0.85rem;margin-bottom:0;}
 .results-strip{background:var(--ink);border-radius:8px;padding:2.5rem;margin:2.5rem 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}

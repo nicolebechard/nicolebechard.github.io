@@ -33,7 +33,7 @@ Each page is a self-contained HTML file with all CSS embedded in `<style>` tags.
 
 **Pending across all pages:** fix navigation, final QA, contact page.
 
-**Deferred, do after the hub phases:** horizontal scroll on phones in `wrike_casestudy.html` (390px and below) and `contact.html` (320px). Both predate the nav changes. Details in `_handoff/side-projects-hub/HANDOFF.md`, Phase 5.
+**Deferred, do after the hub phases:** horizontal scroll on phones in `wrike_casestudy.html` (390px and below). Predates the nav changes. Details in `_handoff/side-projects-hub/HANDOFF.md`, Phase 5.
 
 **Design system conventions:**
 - CSS custom properties defined in `:root` for colors (`--ink`, `--slate`, `--cream`, plus a per-page `--accent` color)

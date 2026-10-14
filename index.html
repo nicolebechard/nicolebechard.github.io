@@ -37,30 +37,15 @@ body {
 }
 
 /* NAV */
-nav {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(250,249,247,0.95);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--rule);
-  padding: 1.1rem 4rem;
-  display: flex; justify-content: space-between; align-items: center;
+nav{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid var(--rule);padding:1.2rem 4rem;display:flex;justify-content:space-between;align-items:center;}
+nav .name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ink);}
+nav .links{display:flex;gap:2.5rem;font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--slate);}
+nav .links a{text-decoration:none;color:inherit;}
+nav .links a.active{color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:2px;}
+@media (max-width:640px){
+  nav{padding:1rem 1.5rem;flex-wrap:wrap;row-gap:0.6rem;}
+  nav .links{width:100%;justify-content:space-between;gap:0.75rem;font-size:0.72rem;}
 }
-.nav-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.05rem; color: var(--ink);
-  font-weight: 600;
-}
-.nav-links {
-  display: flex; gap: 2.5rem;
-  font-size: 0.8rem; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate);
-}
-.nav-links a {
-  text-decoration: none; color: inherit;
-  transition: color 0.2s;
-}
-.nav-links a:hover { color: var(--ink); }
-.nav-links a.active { color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
 
 /* HERO */
 .hero {
@@ -442,7 +427,6 @@ footer a:hover { color: var(--ink); }
 .hero-photo-col { animation: fadeUp 0.5s ease 0.18s both; }
 
 @media (max-width: 900px) {
-  nav { padding: 1rem 1.5rem; }
   .hero-inner { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
   .hero-photo-col { display: none; }
   .cards-grid, .brief-grid { grid-template-columns: 1fr; }
@@ -451,22 +435,13 @@ footer a:hover { color: var(--ink); }
   .ai-card { grid-template-columns: 1fr; }
   footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
 }
-@media (max-width:640px){
-  nav{flex-wrap:wrap;row-gap:0.6rem;}
-  nav .nav-links{width:100%;justify-content:space-between;gap:0.75rem;font-size:0.72rem;}
-}
 </style>
 </head>
 <body>
 
 <nav>
-  <a href="#about" class="nav-name" style="text-decoration:none;">Nicole Bechard</a>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#work" class="active">Portfolio</a>
-    <a href="side_projects.html">Side Projects</a>
-    <a href="contact.html">Contact</a>
-  </div>
+  <a href="index.html#about" class="name" style="text-decoration:none;">Nicole Bechard</a>
+  <div class="links"><a href="index.html#about" style="text-decoration:none;color:inherit;">About</a><a href="index.html#work" style="text-decoration:none;color:inherit;" class="active">Portfolio</a><a href="side_projects.html" style="text-decoration:none;color:inherit;">Side Projects</a><a href="contact.html" style="text-decoration:none;color:inherit;">Contact</a></div>
 </nav>
 
 <section class="hero">

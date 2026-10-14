@@ -76,16 +76,7 @@ The nav's active-link underline uses `--accent`, so it picks up each page's colo
 
 ### Nav
 
-**Current (live today):** About / Portfolio / Contact.
-
-```html
-<nav>
-  <a href="index.html#about" class="name" style="text-decoration:none;">Nicole Bechard</a>
-  <div class="links"><a href="index.html#about" style="text-decoration:none;color:inherit;">About</a><a href="index.html#work" style="text-decoration:none;color:inherit;" class="active">Portfolio</a><a href="contact.html" style="text-decoration:none;color:inherit;">Contact</a></div>
-</nav>
-```
-
-**At hub launch:** About / Portfolio / Side Projects / Contact. Do not add the Side Projects link to live pages until the hub ships (see Hub launch checklist).
+Four links: About / Portfolio / Side Projects / Contact.
 
 ```html
 <nav>
@@ -93,6 +84,8 @@ The nav's active-link underline uses `--accent`, so it picks up each page's colo
   <div class="links"><a href="index.html#about" style="text-decoration:none;color:inherit;">About</a><a href="index.html#work" style="text-decoration:none;color:inherit;">Portfolio</a><a href="side_projects.html" style="text-decoration:none;color:inherit;">Side Projects</a><a href="contact.html" style="text-decoration:none;color:inherit;">Contact</a></div>
 </nav>
 ```
+
+On pages one folder down (project pages that keep the shell nav, such as `jobsearch/`), prefix every link with `../`.
 
 Put `class="active"` on the link for the current section: Portfolio on work case studies, Side Projects on the hub, Contact on the contact page.
 
